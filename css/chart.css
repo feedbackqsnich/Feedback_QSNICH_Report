@@ -14,11 +14,8 @@
 /* ---------- Canvas ---------- */
 
 .card canvas {
-
     display: block;
-
     width: 100% !important;
-
 }
 
 /* ==========================================
@@ -26,37 +23,25 @@
 ========================================== */
 
 .pie-layout {
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 24px;
-
     height: 280px;
-
 }
 
 /* ---------- Doughnut ---------- */
 
 .pie-container {
-
     flex: 0 0 290px;
-
     width: 290px;
-
     height: 290px;
-
+    position: relative;
 }
 
 .pie-container canvas {
-
     position: relative;
-
     z-index: 1;
-
 }
 
 /* ==========================================
@@ -64,81 +49,50 @@
 ========================================== */
 
 .pie-legend {
-
     width: 180px;
-
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     gap: 10px;
-
 }
 
 .legend-item {
-
     display: grid;
-
     grid-template-columns: 16px auto 40px;
-
     align-items: center;
-
     column-gap: 8px;
-
 }
 
 .legend-dot {
-
     width: 14px;
-
     height: 14px;
-
     border-radius: 50%;
-
 }
 
 .legend-dot.compliment {
-
     background: var(--success);
-
 }
 
 .legend-dot.suggestion {
-
     background: var(--warning);
-
 }
 
 .legend-dot.complaint {
-
     background: var(--danger);
-
 }
 
 .legend-text {
-
     font-size: 18px;
-
     font-weight: 500;
-
     color: var(--text);
-
     white-space: nowrap;
-
 }
 
 .legend-item strong {
-
     font-size: 22px;
-
     font-weight: 700;
-
     text-align: right;
-
     color: var(--text);
-
 }
 
 /* ==========================================
@@ -146,9 +100,7 @@
 ========================================== */
 
 .chart-card {
-
     min-height: 360px;
-
 }
 
 /* ==========================================
@@ -156,170 +108,260 @@
 ========================================== */
 
 .table-card {
-
     margin-top: 24px;
-
 }
 
-.pie-container {
-
-    position: relative;
-
-}
+/* ---------- Pie Center ---------- */
 
 .pie-center {
-
     position: absolute;
-
     inset: 0;
-
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     align-items: center;
-
     pointer-events: none;
-
     z-index: 0;
-
 }
 
 #pieCenterValue {
-
     font-size: 40px;
-
     font-weight: 600;
-
     line-height: 1;
-
     color: #263238;
-
 }
 
 #pieCenterLabel {
-
     margin-top: 6px;
-
     font-size: 17px;
-
     font-weight: 500;
-
     color: #607D8B;
-
 }
+
+/* ---------- Chart Wrapper ---------- */
 
 .chart-wrapper {
-
     position: relative;
-
     width: 100%;
-
     height: 320px;
-
-}
-
-/* ลดช่องว่างใต้หัวข้อกราฟ Trend */
-.dashboard-grid>.card:nth-child(2) h3 {
-    margin-bottom: 0;
 }
 
 .chart-wrapper canvas {
-
     width: 100% !important;
-
     height: 100% !important;
+}
 
+/* ลดช่องว่างใต้หัวข้อกราฟ Trend */
+.dashboard-grid > .card:nth-child(2) h3 {
+    margin-bottom: 0;
 }
 
 .full-card {
-
     margin-top: 24px;
-
 }
 
-/* ==========================
+/* ==========================================
+   Building Donut Center
+========================================== */
+
+.building-pie-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 0;
+    text-align: center;
+
+    /* ปรับตำแหน่งข้อความให้ตรงกลางวง Donut */
+    transform: translateY(8px);
+}
+
+.building-pie-center-label {
+    color: #000000;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.building-pie-center-value {
+    margin-top: 3px;
+    color: #263B50;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.building-pie-center-unit {
+    margin-top: 3px;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ==========================================
+   BUILDING CHART - HORIZONTAL LAYOUT
+   Donut Left / Building List Right
+========================================== */
+
+.chart-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.chart-pair > .card {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* การ์ด Building */
+
+.chart-pair > .card:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-pair > .card:nth-child(2) h3 {
+    margin-bottom: 16px;
+}
+
+/* พื้นที่แบ่งกราฟกับรายชื่ออาคาร */
+
+.building-chart-layout {
+    display: grid;
+    grid-template-columns: minmax(190px, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 300px;
+    flex: 1;
+}
+
+/* ---------- Donut Area ---------- */
+
+.building-chart-layout .chart-wrapper {
+    width: 100%;
+    height: 270px;
+    min-width: 0;
+    position: relative;
+    margin: 0;
+    animation: chartFadeIn 0.5s ease both;
+}
+
+.building-chart-layout .chart-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ==========================================
    Building Legend
-========================== */
+========================================== */
 
 .building-legend {
     display: flex;
+    flex-direction: column;
     justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin: 18px 0 24px;
-    padding: 12px 18px;
-    background: #F8FAFC;
-    border: 1px solid #E6EDF5;
-    border-radius: 10px;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
 }
 
-.building-legend span {
+/* ---------- Legend Item ---------- */
+
+.building-legend-item {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 7px 9px;
+    background: #FFFFFF;
+    border: 1px solid #EAF0F6;
+    border-radius: 9px;
+    box-sizing: border-box;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.building-legend-item:hover {
+    background: #F8FAFC;
+    border-color: #DCE6F0;
+    transform: translateX(2px);
+}
+
+/* ---------- Building Number ---------- */
+
+.building-legend-number {
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: #64748B;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Building Name ---------- */
+
+.building-legend-name {
+    min-width: 0;
+    color: #263238;
     font-size: 14px;
-    font-weight: 400;
+    font-weight: 600;
+    line-height: 1.45;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.legend-color {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    display: inline-block;
-    flex-shrink: 0;
+/* ---------- Building Value ---------- */
+
+.building-legend-value {
+    color: #263238;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
-.legend-color.green {
-    background: #43A047;
-}
+/* ==========================================
+   Chart Pair - Trend
+========================================== */
 
-.legend-color.yellow {
-    background: #FBC02D;
-}
-
-.legend-color.blue {
-    background: #1E88E5;
-}
-
-.legend-color.purple {
-    background: #8E24AA;
-}
-
-/* กราฟ Trend และ Building แบ่งพื้นที่ครึ่งต่อครึ่ง */
-.chart-pair {
-    grid-template-columns: 1fr 1fr;
-    align-items: stretch;
-    margin-top: 24px;
-}
-
-/* ความสูงกราฟสำหรับการ์ดที่วางคู่กัน */
-.chart-pair .chart-wrapper {
+.chart-pair > .card:first-child .chart-wrapper {
     height: 320px;
 }
 
-.chart-pair>.card:nth-child(2) h3 {
-    margin-bottom: 24px;
-}
+/* ==========================================
+   Chart Titles
+========================================== */
 
-.full-card .chart-wrapper {
-    height: 320px;
-}
-
-/* Chart Titles */
 .card h3 {
     font-weight: 700;
     color: #263238;
 }
 
-/* ==============================
+/* ==========================================
    FEEDBACK PREVIEW - TYPE
-============================== */
+========================================== */
 
 .feedback-type {
     display: inline-flex;
@@ -331,24 +373,28 @@
 }
 
 /* คำชม */
+
 .feedback-type.type-compliment {
-    color: #15803D;
-    background: #DCFCE7;
+    color: #218B45;
+    background: #DDF2E3;
 }
 
 /* ข้อเสนอแนะ */
+
 .feedback-type.type-suggestion {
-    color: #B45309;
-    background: #FEF3C7;
+    color: #B87900;
+    background: #FFF0CC;
 }
 
 /* ร้องเรียน */
+
 .feedback-type.type-complaint {
-    color: #B91C1C;
-    background: #FEE2E2;
+    color: #D94350;
+    background: #FCE1E5;
 }
 
 /* ประเภทอื่น */
+
 .feedback-type.type-other {
     color: #475569;
     background: #E2E8F0;
@@ -371,5 +417,206 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+.trend-tooltip-row {
+    animation: trendRowFade 0.25s ease both;
+}
+
+.trend-tooltip-row:nth-child(2) {
+    animation-delay: 0.03s;
+}
+
+.trend-tooltip-row:nth-child(3) {
+    animation-delay: 0.06s;
+}
+
+.trend-tooltip-row:nth-child(4) {
+    animation-delay: 0.09s;
+}
+
+@keyframes trendRowFade {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   BUILDING CUSTOM TOOLTIP
+   Match Trend Chart Style
+========================================== */
+
+.building-custom-tooltip {
+    position: fixed;
+    z-index: 99999;
+    min-width: 190px;
+    max-width: 260px;
+    padding: 12px;
+    background: #FFFFFF;
+    border: 1px solid #DCEAF5;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(38, 59, 80, 0.12);
+    pointer-events: none;
+    opacity: 0;
+    font-family: 'Sarabun', sans-serif;
+    box-sizing: border-box;
+
+    transition:
+        opacity 200ms ease,
+        left 400ms cubic-bezier(0.25, 0.1, 0.25, 1),
+        top 400ms cubic-bezier(0.25, 0.1, 0.25, 1);
+
+    will-change: left, top, opacity;
+}
+
+.building-custom-tooltip.is-visible {
+    opacity: 1;
+}
+
+.building-tooltip-title {
+    color: #263B50;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-bottom: 10px;
+    padding: 0 2px 8px;
+    border-bottom: 1px solid #EAF0F6;
+    white-space: pre-line;
+}
+
+.building-tooltip-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border-radius: 8px;
+    background: #F3F6FA;
+    color: #263B50;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.building-tooltip-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #263B50;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.building-tooltip-dot {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    border-radius: 50%;
+}
+
+.building-tooltip-value {
+    padding-left: 0;
+    color: #263B50;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .building-chart-layout {
+        grid-template-columns: minmax(160px, 0.9fr) minmax(0, 1.1fr);
+        gap: 10px;
+    }
+
+    .building-legend-item {
+        grid-template-columns: 26px minmax(0, 1fr) auto;
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .building-legend-number {
+        width: 25px;
+        height: 25px;
+    }
+
+    .building-legend-name {
+        font-size: 12px;
+    }
+
+    .building-legend-value {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .dashboard-grid,
+    .chart-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .building-chart-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .building-chart-layout .chart-wrapper {
+        height: 240px;
+    }
+
+    .building-legend {
+        gap: 7px;
+    }
+
+    .building-legend-item {
+        min-height: 40px;
+    }
+
+    .building-legend-name {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .building-chart-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .building-chart-layout .chart-wrapper {
+        height: 210px;
+    }
+
+    .building-legend-item {
+        grid-template-columns: 23px minmax(0, 1fr) auto;
+        gap: 5px;
+        padding: 5px;
+    }
+
+    .building-legend-number {
+        width: 22px;
+        height: 22px;
+        font-size: 10px;
+    }
+
+    .building-legend-name {
+        font-size: 10px;
+    }
+
+    .building-legend-value {
+        font-size: 13px;
     }
 }

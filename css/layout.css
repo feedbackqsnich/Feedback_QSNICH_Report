@@ -1,74 +1,94 @@
+
 /* ==========================================
    LAYOUT
+   Feedback QSNICH Report v2.0
 ========================================== */
 
-.container{
+.container {
 
-    width:100%;
+    width: 100%;
+    max-width: 1280px;
 
-    max-width:1280px;
+    margin: auto;
 
-    margin:auto;
-
-    padding:32px 20px 60px;
-
-}
-
-.section{
-
-    margin-top:32px;
+    /* ลดพื้นที่ว่างด้านล่าง */
+    padding: 32px 20px 12px;
 
 }
 
-.card{
+/* ---------- Section ---------- */
 
-    background:var(--surface);
+.section {
 
-    border:1px solid var(--border);
-
-    border-radius:var(--radius-lg);
-
-    box-shadow:var(--shadow-md);
-
-    padding:24px;
+    margin-top: 32px;
 
 }
 
-.card h3{
+/* ---------- Main Cards ---------- */
 
-    font-size:21px;
+.card {
 
-    font-weight:600;
+    background: var(--surface);
 
-    margin-bottom:20px;
+    border: 1px solid var(--border);
 
-    color:var(--text);
+    border-radius: var(--radius-lg);
 
-}
+    box-shadow: var(--shadow-md);
 
-.full-card{
-
-    margin-top:24px;
+    padding: 24px;
 
 }
 
-.section-divider{
+.card h3 {
 
-    border:none;
+    font-size: 21px;
 
-    border-top:1px solid var(--border);
+    font-weight: 600;
 
-    margin:32px 0;
+    margin-bottom: 20px;
+
+    color: var(--text);
 
 }
 
-/* ลดช่องว่างระหว่างกล่องความคิดเห็นกับ Footer */
+.full-card {
+
+    margin-top: 24px;
+
+}
+
+/* ---------- Section Divider ---------- */
+
+.section-divider {
+
+    border: none;
+
+    border-top: 1px solid var(--border);
+
+    margin: 32px 0;
+
+}
+
+/* ==========================================
+   FEEDBACK SECTION SPACING
+========================================== */
+
 .feedback-section,
 .feedback-container {
+
     margin-bottom: 0 !important;
+
     padding-bottom: 0 !important;
+
 }
 
+/* ==========================================
+   FOOTER SPACING
+========================================== */
+
 footer {
-    margin-top: 24px !important;
+
+    margin-top: 12px !important;
+
 }

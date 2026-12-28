@@ -1,5 +1,6 @@
 /* ==========================================
    FILTER
+   Vibrant KPI Matching Colors
 ========================================== */
 
 .dashboard-filter {
@@ -33,7 +34,7 @@
     border: 1px solid var(--border);
     border-radius: 12px;
 
-    background: #FFF;
+    background: #FFFFFF;
     font-size: 16px;
     font-family: var(--font-family);
     color: var(--text);
@@ -48,10 +49,15 @@
 }
 
 /* ========================================
-   FILTER MICRO-INTERACTION
+   FILTER BUTTON BASE
 ======================================== */
 
 .feedback-filter-btn {
+    background: #FFFFFF;
+    color: #64748B;
+    border: 1px solid #DCE5ED;
+    border-radius: 30px;
+
     transition:
         background-color 0.2s ease,
         color 0.2s ease,
@@ -63,6 +69,77 @@
 .feedback-filter-btn:hover {
     transform: translateY(-1px);
 }
+
+/* ========================================
+   FILTER - ALL
+   Blue
+======================================== */
+
+.feedback-filter-btn[data-category="all"].active,
+.feedback-filter-btn[data-category="all"].active:hover {
+    background: #008FD8 !important;
+    border-color: #008FD8 !important;
+    color: #FFFFFF !important;
+
+    box-shadow: 0 3px 9px rgba(0, 143, 216, 0.20);
+}
+
+/* ========================================
+   FILTER - COMPLIMENT
+   Green
+======================================== */
+
+.feedback-filter-btn[data-category="compliment"].active,
+.feedback-filter-btn[data-category="compliment"].active:hover {
+    background: #209E4B !important;
+    border-color: #209E4B !important;
+    color: #FFFFFF !important;
+
+    box-shadow: 0 3px 9px rgba(32, 158, 75, 0.20);
+}
+
+/* ========================================
+   FILTER - SUGGESTION
+   Yellow
+======================================== */
+
+.feedback-filter-btn[data-category="suggestion"].active,
+.feedback-filter-btn[data-category="suggestion"].active:hover {
+    background: #F5A800 !important;
+    border-color: #F5A800 !important;
+    color: #FFFFFF !important;
+
+    box-shadow: 0 3px 9px rgba(245, 168, 0, 0.20);
+}
+
+/* ========================================
+   FILTER - COMPLAINT
+   Red
+======================================== */
+
+.feedback-filter-btn[data-category="complaint"].active,
+.feedback-filter-btn[data-category="complaint"].active:hover {
+    background: #F04452 !important;
+    border-color: #F04452 !important;
+    color: #FFFFFF !important;
+
+    box-shadow: 0 3px 9px rgba(240, 68, 82, 0.20);
+}
+
+/* ========================================
+   FILTER TEXT & NUMBER
+======================================== */
+
+.feedback-filter-btn.active,
+.feedback-filter-btn.active span,
+.feedback-filter-btn.active strong,
+.feedback-filter-btn.active .count {
+    color: #FFFFFF !important;
+}
+
+/* ========================================
+   FILTER ACTIVE INTERACTION
+======================================== */
 
 .feedback-filter-btn:active {
     transform: scale(0.97);

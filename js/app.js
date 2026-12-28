@@ -177,6 +177,7 @@ async function init() {
         setupFeedbackCategoryFilter();
         setupFeedbackSearch();
         setupFeedbackDepartmentFilter();
+        setupSummaryCardNavigation();
 
         updateDashboard(cachedYear);
 
@@ -479,6 +480,77 @@ function updateDashboard(fiscalYear) {
     console.log("Dashboard และกราฟอัปเดตสำเร็จ");
 }
 
+// ========================================
+// SUMMARY CARD CLICK → FEEDBACK SECTION
+// ========================================
+
+function setupSummaryCardNavigation() {
+    const cardCategories = {
+        total: "all",
+        complaint: "complaint",
+        suggestion: "suggestion",
+        compliment: "compliment"
+    };
+
+    Object.entries(cardCategories).forEach(([cardClass, category]) => {
+        const card = document.querySelector(`.summary-card.${cardClass}`);
+
+        if (!card) return;
+
+        card.style.cursor = "pointer";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+
+        function openFeedback() {
+            feedbackCategoryFilter = category;
+            currentFeedbackPage = 1;
+
+            const searchInput = document.getElementById("feedbackSearch");
+            if (searchInput) {
+                searchInput.value = "";
+            }
+            feedbackSearchQuery = "";
+
+            const departmentFilter = document.getElementById("feedbackDepartmentFilter");
+            if (departmentFilter) {
+                departmentFilter.value = "all";
+            }
+            feedbackDepartmentFilter = "all";
+
+            document.querySelectorAll(".feedback-filter-btn").forEach(btn => {
+                const isActive = btn.dataset.category === category;
+                btn.classList.toggle("active", isActive);
+                btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+            });
+
+            const fiscalYearFilter = document.getElementById("fiscalYearFilter");
+            const selectedYear = fiscalYearFilter
+                ? fiscalYearFilter.value
+                : "all";
+
+            renderFeedbackPreview(
+                feedbackData,
+                selectedYear,
+                feedbackCategoryFilter
+            );
+
+            document.getElementById("feedback-section")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+        card.addEventListener("click", openFeedback);
+
+        card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openFeedback();
+            }
+        });
+    });
+}
+
 // ==============================
 // แสดงความคิดเห็นล่าสุด 10 รายการ
 // ==============================
@@ -642,6 +714,7 @@ function getFeedbackImagePreviewUrl(image) {
 
     return image.id;
 }
+
 
 function setupFeedbackImageViewer() {
     if (document.getElementById("feedbackImageModal")) return;
@@ -840,23 +913,67 @@ function setupFeedbackImageViewer() {
             const safePreviewUrl = escapeFeedbackHtml(previewUrl);
 
             return `
-        <div class="feedback-image-modal-item">
-            <img
-                src="${safePreviewUrl}"
-                alt="รูปที่แนบมา"
-                loading="lazy"
-                onerror="this.alt='ไม่สามารถแสดงภาพตัวอย่างได้ กรุณาเปิดรูปต้นฉบับ'; this.style.display='none'"
-            >
+                <div class="feedback-image-modal-item">
+                    <div class="feedback-image-preview">
 
-            <a
-                href="${safeOriginalUrl}"
-                target="_blank"
-                rel="noopener noreferrer">
-                คลิกที่นี่เพื่อเปิดรูปต้นฉบับจาก Google Drive
-            </a>
-        </div>
-    `;
+                        <div class="feedback-image-loading">
+                            <span class="loading-spinner"></span>
+                            <span>กำลังโหลดรูปภาพ...</span>
+                        </div>
+
+                        <div class="feedback-image-error" hidden>
+                            ไม่สามารถโหลดรูปภาพได้
+                            กรุณาเปิดรูปต้นฉบับจาก Google Drive
+                        </div>
+
+                        <img
+                            src="${safePreviewUrl}"
+                            alt="รูปที่แนบมา"
+                            decoding="async"
+                        >
+                    </div>
+
+                    <a
+                        href="${safeOriginalUrl}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        คลิกที่นี่เพื่อเปิดรูปต้นฉบับจาก Google Drive
+                    </a>
+                </div>
+            `;
         }).join("");
+
+        // ตรวจสอบสถานะการโหลดรูปภาพ
+        gallery.querySelectorAll(".feedback-image-preview").forEach(preview => {
+            const image = preview.querySelector("img");
+            const errorMessage = preview.querySelector(".feedback-image-error");
+
+            const showLoadedImage = () => {
+                preview.classList.add("is-loaded");
+                preview.classList.remove("has-error");
+            };
+
+            const showImageError = () => {
+                preview.classList.add("has-error");
+                preview.classList.remove("is-loaded");
+
+                if (errorMessage) {
+                    errorMessage.hidden = false;
+                }
+            };
+
+            image.addEventListener("load", showLoadedImage, { once: true });
+            image.addEventListener("error", showImageError, { once: true });
+
+            // รองรับกรณีรูปโหลดเสร็จก่อนติดตั้ง Event Listener
+            if (image.complete) {
+                if (image.naturalWidth > 0) {
+                    showLoadedImage();
+                } else {
+                    showImageError();
+                }
+            }
+        });
 
         modal.classList.add("show");
         document.body.style.overflow = "hidden";
@@ -972,7 +1089,6 @@ function renderFeedbackPreview(
         const dateTime = formatFeedbackDateTime(item.Timestamp);
 
 
-
         const department = String(
             item.Department || "ไม่ระบุหน่วยงาน"
         ).trim();
@@ -1001,7 +1117,8 @@ function renderFeedbackPreview(
             .replace(/\r\n/g, "\n")
             .replace(/\r/g, "\n")
             .replace(/\\n/g, "\n")
-            .trim();
+            .trimStart()
+            .trimEnd();
 
         // รูปแนบ: รองรับทุกประเภทความคิดเห็น
         const imageUrls = getFeedbackImageUrls(item);
@@ -1024,8 +1141,8 @@ function renderFeedbackPreview(
                 <div class="feedback-item-header">
     <div class="feedback-header-left">
         <span class="feedback-type ${getFeedbackTypeClass(item.Category)}">
-            ${escapeFeedbackHtml(label)}
-        </span>
+    ${escapeFeedbackHtml(label)}
+</span>
 
         ${imageButtonHTML}
     </div>
@@ -1045,9 +1162,7 @@ function renderFeedbackPreview(
                     </div>
                 ` : ""}
 
-                <div class="feedback-detail-preview">
-                    ${escapeFeedbackHtml(detail)}
-                </div>
+                <div class="feedback-detail-preview">${escapeFeedbackHtml(detail)}</div>
 
             </article>
         `;

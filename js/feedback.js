@@ -501,6 +501,9 @@ function renderFeedbackList() {
         const department = String(
             item.Department || "ไม่ระบุหน่วยงาน"
         ).trim();
+        const needContact =
+            item["Need Contact"] === true ||
+            String(item["Need Contact"]).trim().toLowerCase() === "true";
 
         const building = String(item.Building || "").trim();
         const floor = String(item.Floor || "").trim();
@@ -545,8 +548,11 @@ function renderFeedbackList() {
                 </div>
 
                 <div class="feedback-department">
-                    ${feedbackEscapeHTML(department)}
-                </div>
+    ${feedbackEscapeHTML(department)}
+    ${needContact
+        ? '<span style="color: #dc2626; font-weight: 600;"> * ต้องการให้ติดต่อกลับ!</span>'
+        : ""}
+</div>
 
                 ${locationLine ? `
                     <div class="feedback-location">

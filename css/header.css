@@ -1,7 +1,10 @@
-
 /* ==========================================
    HEADER
    Feedback QSNICH Report v2.0
+========================================== */
+
+/* ==========================================
+   MAIN HEADER - PASTEL BLUE TOP BAR
 ========================================== */
 
 .hero {
@@ -11,41 +14,88 @@
     align-items: center;
     gap: 24px;
 
-    padding: 10px 36px;
-
-    background: linear-gradient(135deg, #FFFFFF 0%, #F0F7FF 100%);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-
     position: sticky;
-    top: 12px;
-    z-index: 100;
+    top: 0;
+    z-index: 1000;
+
+    width: 100vw;
+    margin-top: -32px;
+    margin-left: calc(50% - 50vw);
+
+    padding: 14px 20px;
+
+    background: linear-gradient(110deg,
+            #EAF6FF 0%,
+            #F5FAFF 48%,
+            #FFFFFF 100%);
+
+    border: none;
+    border-bottom: 1px solid #D9EAF8;
+    border-radius: 0;
+
+    box-shadow: 0 3px 12px rgba(41, 120, 170, 0.06);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    overflow: hidden;
 
 }
 
-/* ---------- Left Section ---------- */
+/* ---------- Bottom Accent Line ---------- */
+
+.hero::after {
+
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(90deg,
+            #45A9DE 0%,
+            #83C8E8 45%,
+            #D7ECFA 100%);
+
+    pointer-events: none;
+
+}
+
+/* ==========================================
+   LEFT SECTION
+========================================== */
 
 .hero-left {
 
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
 
 }
+
+/* ---------- Hospital Logo ---------- */
 
 .hero-logo {
 
-    width: 48px;
+    width: 60px;
     flex-shrink: 0;
 
+    object-fit: contain;
+
 }
+
+/* ---------- Header Title ---------- */
 
 .hero-title h1 {
 
     font-size: 26px;
     font-weight: 800;
+
     color: var(--primary);
+
     margin-bottom: 2px;
 
 }
@@ -54,11 +104,14 @@
 
     font-size: 16px;
     font-weight: 400;
+
     color: #64748B;
 
 }
 
-/* ---------- Right Section ---------- */
+/* ==========================================
+   RIGHT SECTION
+========================================== */
 
 .hero-right {
 
@@ -66,38 +119,50 @@
 
 }
 
-/* ---------- Update Card ---------- */
+
+/* ==========================================
+   UPDATE CARD - COMPACT STYLE
+========================================== */
 
 .update-card {
 
-    min-width: 250px;
+    width: 195px;
+    min-width: 0;
 
-    padding: 8px 14px;
+    padding: 9px 12px;
 
-    background: rgba(255, 255, 255, 0.8);
+    background: linear-gradient(
+        135deg,
+        #FFFFFF 0%,
+        #F5FAFF 100%
+    );
 
-    border: 1px solid var(--border);
+    border: 1px solid #D9EAF5;
+    border-radius: 12px;
 
-    border-radius: 14px;
-
-    box-shadow: 0 4px 12px rgba(30, 136, 229, 0.06);
+    box-shadow: 0 3px 10px rgba(41, 120, 170, 0.05);
 
 }
+
+
+/* ---------- Update Title ---------- */
 
 .update-title {
 
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
 
-    margin-bottom: 4px;
+    margin-bottom: 5px;
 
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
 
-    color: var(--subtext);
+    color: #71899C;
 
 }
+
+/* ---------- Live Status Dot ---------- */
 
 .update-dot {
 
@@ -106,36 +171,44 @@
 
     border-radius: 50%;
 
-    background: var(--success);
+    background: #20A58A;
 
     animation: pulse 2s infinite;
 
 }
+
+/* ---------- Update Date ---------- */
 
 .update-card strong {
 
     display: block;
 
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
 
-    color: var(--text);
+    color: #25445D;
 
 }
+
+/* ---------- Update Time ---------- */
 
 .update-card span:last-child {
 
     display: block;
 
-    margin-top: 2px;
+    margin-top: 3px;
 
-    font-size: 12px;
+    font-size: 14px;
+    font-weight: 600;
 
-    color: var(--subtext);
+    color: #278FC6;
 
 }
 
-/* ---------- Animation ---------- */
+
+/* ==========================================
+   LIVE STATUS ANIMATION
+========================================== */
 
 @keyframes pulse {
 

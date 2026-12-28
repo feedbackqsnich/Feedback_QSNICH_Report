@@ -22,3 +22,196 @@
 @import url("footer.css");
 
 @import url("responsive.css");
+
+
+/* ==========================================
+   COLOR THEME - COLORFUL MODERN
+   QSNICH Dashboard
+========================================== */
+
+:root {
+    --primary: #299BE0;
+    --success: #16A99A;
+    --warning: #FFB938;
+    --danger: #F07878;
+    --purple: #9471D1;
+
+    --bg: #F2F8FF;
+    --background: #F2F8FF;
+    --card-bg: #FFFFFF;
+
+    --text: #263B50;
+    --subtext: #71869A;
+    --border: #DCEAF5;
+
+    --primary-light: #E6F4FD;
+    --success-light: #E5F6F2;
+    --warning-light: #FFF5DF;
+    --danger-light: #FFF0F0;
+    --purple-light: #F1ECFA;
+}
+
+/* ---------- Main Background ---------- */
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ---------- Main Cards ---------- */
+
+.card,
+.summary-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(50, 100, 145, 0.07);
+}
+
+/* ---------- Summary Cards ---------- */
+
+.summary-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(50, 100, 145, 0.12);
+}
+
+.summary-card.total {
+    border-top: 4px solid var(--primary);
+}
+
+.summary-card.complaint {
+    border-top: 4px solid var(--danger);
+}
+
+.summary-card.suggestion {
+    border-top: 4px solid var(--warning);
+}
+
+.summary-card.compliment {
+    border-top: 4px solid var(--success);
+}
+
+/* Summary Numbers */
+
+.summary-card.total .summary-value {
+    color: var(--primary);
+}
+
+.summary-card.complaint .summary-value {
+    color: var(--danger);
+}
+
+.summary-card.suggestion .summary-value {
+    color: #E9A21B;
+}
+
+.summary-card.compliment .summary-value {
+    color: #4CAF50;
+}
+
+/* Summary Icons */
+
+.summary-card.total .summary-icon {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.summary-card.complaint .summary-icon {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.summary-card.suggestion .summary-icon {
+    background: var(--warning-light);
+    color: #E9A21B;
+}
+
+.summary-card.compliment .summary-icon {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+/* ---------- Chart Cards ---------- */
+
+.card h3 {
+    color: var(--text);
+}
+
+.chart-wrapper {
+    --chart-grid: #E5EEF6;
+}
+
+/* ---------- Feedback Filter Buttons ---------- */
+
+.feedback-filter-btn {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--subtext);
+    transition: all .2s ease;
+}
+
+.feedback-filter-btn.active,
+.feedback-filter-btn[data-category="all"].active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.feedback-filter-btn.filter-compliment.active {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: #FFFFFF;
+}
+
+.feedback-filter-btn.filter-suggestion.active {
+    background: var(--warning);
+    border-color: var(--warning);
+    color: #493500;
+}
+
+.feedback-filter-btn.filter-complaint.active {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #FFFFFF;
+}
+
+/* ---------- Search / Select ---------- */
+
+input,
+select {
+    border-color: var(--border);
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    outline-color: rgba(41, 155, 224, .15);
+}
+
+/* ---------- Feedback Section ---------- */
+
+.feedback-preview-card {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+}
+
+.feedback-preview-header h3 {
+    color: var(--text);
+}
+
+.feedback-preview-subtitle {
+    color: var(--subtext);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    color: var(--subtext);
+    border-color: var(--border);
+}
