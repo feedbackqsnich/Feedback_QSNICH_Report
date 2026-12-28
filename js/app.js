@@ -295,6 +295,11 @@ function setupFeedbackCategoryFilter() {
                 selectedYear,
                 feedbackCategoryFilter
             );
+
+            document.getElementById("feedbackPreviewList")?.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
         });
     });
 }
@@ -533,6 +538,11 @@ function setupSummaryCardNavigation() {
                 selectedYear,
                 feedbackCategoryFilter
             );
+
+            document.getElementById("feedbackPreviewList")?.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
 
             document.getElementById("feedback-section")?.scrollIntoView({
                 behavior: "smooth",
